@@ -65,7 +65,7 @@ button.go{background:var(--brass);color:#2a1d00;border-color:var(--brass)}
 .ix{position:absolute;left:7%;right:7%;top:3%;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:var(--fs);line-height:1;letter-spacing:-.04em}
 .ix svg{width:calc(var(--fs)*.8);height:calc(var(--fs)*.8)}
 svg{fill:currentColor}
-.pip{position:absolute;left:50%;top:60%;width:calc(var(--cw)*.5);height:calc(var(--cw)*.5);transform:translate(-50%,-50%)}
+.pip{position:absolute;left:50%;top:60%;width:calc(var(--cw)*.52);height:calc(var(--cw)*.52);transform:translate(-50%,-50%)}
 .fx{position:absolute;left:12%;right:12%;top:27%;bottom:7%;border:1.5px solid currentColor;border-radius:calc(var(--cw)*.05);display:grid;place-items:center;align-content:center;background:color-mix(in srgb,currentColor 8%,transparent)}
 .fx b{font:400 calc(var(--cw)*.46)/1 "Yeseva One",Georgia,serif}
 .fx svg{width:calc(var(--cw)*.2);height:calc(var(--cw)*.2);margin-top:4%}
@@ -192,6 +192,7 @@ h1 button:focus-visible{outline:3px solid var(--brass)}
           <div class="field"><span class="lb">Suits</span><div class="seg" role="group" aria-label="Suits"><button id="o-s1">1 suit</button><button id="o-s2">2 suits</button><button id="o-s4">4 suits</button></div><small>One suit is the gentlest. Four is the real test.</small></div>
         </div>
         <label class="chk" id="autoRow"><input type="checkbox" id="o-auto"><span><b>Auto-move safe cards</b><small>Sends a card to its foundation when no column could still need it.</small></span></label>
+        <div class="field"><span class="lb">Card size</span><div class="seg" role="group" aria-label="Card size"><button id="z-s">Standard</button><button id="z-l">Large</button><button id="z-x">Extra large</button></div><small>Changes right away, for every game.</small></div>
         <div class="field"><label for="o-vol">Sound volume</label><div class="vol"><input type="range" id="o-vol" min="0" max="100" step="5"><button id="o-test">Play</button></div></div>
         <div class="row"><button class="go" id="o-deal">Deal with these rules</button><button id="o-close">Close</button></div>
         <h3>This deal</h3>
@@ -634,17 +635,20 @@ function smart(ids,from){
   Snd.bad();for(const id of ids){const e=els[id];e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')}
 }
 
+/* card size: standard, large (default) or extra large. Bigger sizes tighten the gaps and margins, raise the width cap and enlarge the corner marks */
+const SIZES={s:{max:104,gap:1,rows:3.2,fs:.3,edge:1},l:{max:136,gap:.55,rows:2.7,fs:.34,edge:.5},x:{max:170,gap:.3,rows:2.3,fs:.38,edge:.25}};
+let size=ls.get('sol-size','l');if(!SIZES[size])size='l';
 function layout(){
-  const n=V.cols,W=wrap.clientWidth,H=wrap.clientHeight,g=Math.max(3,Math.min(14,W*.016));
-  let cw=Math.min((W-g*(n+1))/n,104);cw=Math.max(Math.min(cw,(H-g*3)/(1.42*3.2)),22);
+  const z=SIZES[size],n=V.cols,W=wrap.clientWidth,H=wrap.clientHeight,g=Math.max(2,Math.min(14,W*.016)*z.gap),edge=Math.max(2,g*z.edge*2);
+  let cw=Math.min((W-g*(n-1)-edge*2)/n,z.max);cw=Math.max(Math.min(cw,(H-g*3)/(1.42*z.rows)),22);
   const ch=cw*1.42;
   L={W,H,g,cw,ch,ox:(W-(cw*n+g*(n-1)))/2,y0:g,ty:g+ch+g*1.6};
-  board.style.setProperty('--cw',cw+'px');board.style.setProperty('--ch',ch+'px');board.style.setProperty('--fs',Math.max(11,cw*.3)+'px');
+  board.style.setProperty('--cw',cw+'px');board.style.setProperty('--ch',ch+'px');board.style.setProperty('--fs',Math.max(12,cw*z.fs)+'px');
 }
 const SLOT={};
 function slotPos(p){const [c,r]=SLOT[p];return[L.ox+c*(L.cw+L.g),r?L.ty:L.y0]}
 function tabOffsets(p){
-  const a=S[p],big=game==='spider'?.24:.27;let dn=L.ch*.11,up=L.ch*big;
+  const a=S[p],k0={s:1,l:1.2,x:1.35}[size],big=(game==='spider'?.24:.27)*k0;let dn=L.ch*.11*k0,up=L.ch*big;
   const nd=a.filter(c=>!S.up[c]).length,nu=a.length-nd,room=L.H-L.ty-L.ch-L.g,need=nd*dn+Math.max(0,nu-1)*up;
   if(need>room&&need>0){const k=Math.max(room,0)/need;dn*=k;up*=k}
   return[dn,up];
@@ -780,9 +784,11 @@ function syncOpts(){
   }
   if(game==='spider')[1,2,4].forEach(n=>$('o-s'+n).setAttribute('aria-pressed',p.suits===n));
   $('o-auto').checked=!!p.auto;$('o-vol').value=Snd.vol;
+  ['s','l','x'].forEach(k=>$('z-'+k).setAttribute('aria-pressed',size===k));
   ls.set(game+'-prefs',p);
 }
 $('optBtn').onclick=()=>{syncOpts();$('o-reset').textContent='Reset statistics';$('opts').classList.add('on')};
+['s','l','x'].forEach(k=>$('z-'+k).onclick=()=>{size=k;ls.set('sol-size',k);layout();render();syncOpts()});
 $('o-close').onclick=()=>$('opts').classList.remove('on');
 $('o-d1').onclick=()=>{pf().draw=1;syncOpts()};$('o-d3').onclick=()=>{pf().draw=3;syncOpts()};
 [1,2,4].forEach(n=>$('o-s'+n).onclick=()=>{pf().suits=n;syncOpts()});
