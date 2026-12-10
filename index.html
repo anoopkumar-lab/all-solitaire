@@ -635,9 +635,9 @@ function smart(ids,from){
   Snd.bad();for(const id of ids){const e=els[id];e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')}
 }
 
-/* card size: standard, large (default) or extra large. Bigger sizes tighten the gaps and margins, raise the width cap and enlarge the corner marks */
+/* card size: standard, large or extra large (default). Bigger sizes tighten the gaps and margins, raise the width cap and enlarge the corner marks */
 const SIZES={s:{max:104,gap:1,rows:3.2,fs:.3,edge:1},l:{max:136,gap:.55,rows:2.7,fs:.34,edge:.5},x:{max:170,gap:.3,rows:2.3,fs:.38,edge:.25}};
-let size=ls.get('sol-size','l');if(!SIZES[size])size='l';
+let size=ls.get('sol-size2','x');if(!SIZES[size])size='x';
 function layout(){
   const z=SIZES[size],n=V.cols,W=wrap.clientWidth,H=wrap.clientHeight,g=Math.max(2,Math.min(14,W*.016)*z.gap),edge=Math.max(2,g*z.edge*2);
   let cw=Math.min((W-g*(n-1)-edge*2)/n,z.max);cw=Math.max(Math.min(cw,(H-g*3)/(1.42*z.rows)),22);
@@ -788,7 +788,7 @@ function syncOpts(){
   ls.set(game+'-prefs',p);
 }
 $('optBtn').onclick=()=>{syncOpts();$('o-reset').textContent='Reset statistics';$('opts').classList.add('on')};
-['s','l','x'].forEach(k=>$('z-'+k).onclick=()=>{size=k;ls.set('sol-size',k);layout();render();syncOpts()});
+['s','l','x'].forEach(k=>$('z-'+k).onclick=()=>{size=k;ls.set('sol-size2',k);layout();render();syncOpts()});
 $('o-close').onclick=()=>$('opts').classList.remove('on');
 $('o-d1').onclick=()=>{pf().draw=1;syncOpts()};$('o-d3').onclick=()=>{pf().draw=3;syncOpts()};
 [1,2,4].forEach(n=>$('o-s'+n).onclick=()=>{pf().suits=n;syncOpts()});
