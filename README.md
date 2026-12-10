@@ -2,7 +2,7 @@
 
 Three classic patience games in one web page, on a green felt table with original card art.
 
-- **Klondike**: draw 1 or 3, Standard, Vegas or cumulative Vegas scoring, stock pass limits, and an option to deal only winnable games (a built-in solver checks each deal)
+- **Classic** (Klondike): draw 1 or 3, Standard, Vegas or cumulative Vegas scoring, stock pass limits, and an option to deal only winnable games (a built-in solver checks each deal)
 - **Spider**: 1, 2 or 4 suits, with Windows-style scoring
 - **FreeCell**: 4 free cells, multi-card moves, and auto-finish
 

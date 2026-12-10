@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Solitaire</title>
-<meta name="claude:search" content="Solitaire: a card game collection on a green felt table: Klondike, Spider and FreeCell. Drag or tap cards, undo, ask for hints and keep score on a score card with win statistics for each game. Opens on a game picker with a drawn icon for each game. Card sounds, chimes and a win fanfare with a mute button. Options for draw one or three, Vegas scoring, one, two or four suit Spider, auto-moves and winnable-only deals. Classic patience for phone and desktop.">
+<meta name="claude:search" content="Solitaire: a card game collection on a green felt table: Classic (Klondike), Spider and FreeCell. Drag or tap cards, undo, ask for hints and keep score on a score card with win statistics for each game. Opens on a game picker with a drawn icon for each game. Card sounds, chimes and a win fanfare with a mute button. Options for draw one or three, Vegas scoring, one, two or four suit Spider, auto-moves and winnable-only deals. Classic patience for phone and desktop.">
 <meta name="theme-color" content="#0a4430">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -161,7 +161,7 @@ h1 button:focus-visible{outline:3px solid var(--brass)}
 </div></div>
 <div class="app">
   <header>
-    <div class="ttl"><h1><button id="home" title="All games">Solitaire</button></h1><select id="game" aria-label="Game"><option value="klondike">Klondike</option><option value="spider">Spider</option><option value="freecell">FreeCell</option></select><button class="snd" id="snd" aria-pressed="true" title="Sound on or off (M)" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke="none" style="fill:var(--ink)"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button></div>
+    <div class="ttl"><h1><button id="home" title="All games">Solitaire</button></h1><select id="game" aria-label="Game"><option value="klondike">Classic</option><option value="spider">Spider</option><option value="freecell">FreeCell</option></select><button class="snd" id="snd" aria-pressed="true" title="Sound on or off (M)" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke="none" style="fill:var(--ink)"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button></div>
     <div class="stats">
       <button class="stat" id="scoreBtn" title="Open the score card"><small id="scoreLb">Score</small><b id="score">0</b></button>
       <div class="stat"><small>Moves</small><b id="moves">0</b></div>
@@ -253,7 +253,7 @@ function makeEngine(){
 
   /* ---------- Klondike ---------- */
   const KF=P('f',4),KT=P('t',7);
-  const K={id:'klondike',name:'Klondike',cols:7,F:KF,T:KT,piles:['stock','waste',...KF,...KT],
+  const K={id:'klondike',name:'Classic',cols:7,F:KF,T:KT,piles:['stock','waste',...KF,...KT],
     slots:[['stock',0,0],['waste',1,0],...KF.map((f,i)=>[f,3+i,0]),...KT.map((t,i)=>[t,i,1])]};
   const vegas=cfg=>cfg.scoring==='vegas'||cfg.scoring==='vegascum';
   K.passLimit=cfg=>vegas(cfg)?(cfg.draw===1?1:3):(+cfg.passes||0);
@@ -828,7 +828,7 @@ const ART={
     [[10,0],[9,3]].forEach(([r,su],i)=>o+=a.card(65,64+i*15,{r,su}));
     [[6,1],[5,3],[4,0]].forEach(([r,su],i)=>o+=a.card(103,64+i*15,{r,su}));return o}
 };
-const BLURB={klondike:['The classic. Build each suit from ace to king, turning up cards from the stock as you go.','Draw 1 or 3','Vegas scoring'],
+const BLURB={klondike:['The one everyone knows. Build each suit from ace to king, turning up cards from the stock as you go.','Draw 1 or 3','Vegas scoring'],
   spider:['Two decks, ten columns. Build king-to-ace runs in one suit and they clear away.','1, 2 or 4 suits','Longer game'],
   freecell:['Every card face up from the start. Four free cells give you room to plan. Nearly every deal can be won.','All skill','Quick to finish']};
 function showLaunch(){
