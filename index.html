@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Solitaire</title>
-<meta name="claude:search" content="Solitaire: a card game collection on a green felt table: Classic (Klondike), Spider and FreeCell. Drag or tap cards, undo, ask for hints and keep score on a score card with win statistics for each game. Opens on a game picker with a drawn icon for each game. Card sounds, chimes and a win fanfare with a mute button. Options for draw one or three, Vegas scoring, one, two or four suit Spider, auto-moves and winnable-only deals. Classic patience for phone and desktop.">
+<meta name="claude:search" content="Solitaire: a card game collection on a green felt table: Classic (Klondike), Spider, FreeCell and Palace. Spider has large labelled buttons along the bottom. Drag or tap cards, undo, ask for hints and keep score on a score card with win statistics for each game. Opens on a game picker with a drawn icon for each game. Card sounds, chimes and a win fanfare with a mute button. Options for draw one or three, Vegas scoring, one, two or four suit Spider, auto-moves and winnable-only deals. Classic patience for phone and desktop.">
 <meta name="theme-color" content="#0a4430">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -24,7 +24,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:radial-gradient(ellipse at 50% 30%,var(--felt),var(--felt2) 90%) fixed,var(--felt2);color:var(--ink);font:16px/1.4 Rubik,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-.app{display:grid;grid-template-rows:auto minmax(0,1fr);height:100%;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+.app{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px max(16px,2vw)}
 .ttl{display:flex;align-items:center;gap:10px;margin-right:auto}
 h1{font:400 26px/1.05 "Yeseva One",Georgia,serif;margin:0}
@@ -127,10 +127,11 @@ svg{fill:currentColor}
 .vol button{min-height:40px}
 #launch{position:fixed;inset:0;z-index:2000;background:radial-gradient(ellipse at 50% 30%,var(--felt),var(--felt2) 90%),var(--felt2);display:none;overflow:auto;padding:max(24px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 24px max(16px,env(safe-area-inset-left))}
 #launch.on{display:block}
-.lin{max-width:1040px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:24px}
+.lin{max-width:1200px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:24px}
 .lin h2{font:400 clamp(40px,6vw,56px)/1.05 "Yeseva One",Georgia,serif;margin:0;letter-spacing:-.01em}
 .lin>p{margin:-14px 0 0;color:var(--muted);font-size:17px}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:1000px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tile{all:unset;box-sizing:border-box;cursor:pointer;background:var(--paper);color:var(--pink);border-radius:18px;padding:0 0 18px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.35);transition:transform .18s}
 .tile:hover{transform:translateY(-4px)}
 .tile:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
@@ -144,6 +145,19 @@ svg{fill:currentColor}
 h1 button{all:unset;cursor:pointer}
 h1 button:focus-visible{outline:3px solid var(--brass)}
 @media(max-width:760px){.tiles{grid-template-columns:minmax(0,1fr)}.tile{display:grid;grid-template-columns:132px minmax(0,1fr);padding:0}.tile .art{aspect-ratio:auto;grid-row:1/5;padding:8px}.tile h3{font-size:24px;margin:14px 14px 4px}.tile p{margin:0 14px;font-size:14px}.tile .tag{margin:8px 14px 14px}}
+button[hidden]{display:none!important}
+.ic{display:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* large controls along the bottom (Spider): big targets and labels, easy to read and reach */
+#foot{padding:10px max(12px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-bottom));background:rgba(0,0,0,.3);border-top:1px solid rgba(255,255,255,.16)}
+body.bigui #foot .ctl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;max-width:900px;margin:0 auto;width:100%}
+body.bigui #foot button{min-height:76px;font-size:19px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 4px;border-radius:14px;white-space:nowrap}
+body.bigui #foot .ic{display:block;width:32px;height:32px}
+body.bigui .stat small{font-size:15px}
+body.bigui .stat b{font-size:22px}
+body.bigui #game{font-size:26px}
+body.bigui #note span{font-size:19px}
+body.bigui #note button{min-height:56px;font-size:18px}
+@media(max-width:600px){body.bigui #foot button{min-height:68px;font-size:16px}body.bigui #foot .ic{width:28px;height:28px}body.bigui #foot .ctl{gap:6px}body.bigui .stat b{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}#board.won .card,.shake{animation:none}}
 </style>
 </head>
@@ -160,19 +174,19 @@ h1 button:focus-visible{outline:3px solid var(--brass)}
   <div class="tiles" id="tiles"></div>
 </div></div>
 <div class="app">
-  <header>
-    <div class="ttl"><h1><button id="home" title="All games">Solitaire</button></h1><select id="game" aria-label="Game"><option value="klondike">Classic</option><option value="spider">Spider</option><option value="freecell">FreeCell</option></select><button class="snd" id="snd" aria-pressed="true" title="Sound on or off (M)" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke="none" style="fill:var(--ink)"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button></div>
+  <header id="hdr">
+    <div class="ttl"><h1><button id="home" title="All games">Solitaire</button></h1><select id="game" aria-label="Game"><option value="klondike">Classic</option><option value="spider">Spider</option><option value="freecell">FreeCell</option><option value="palace">Palace</option></select><button class="snd" id="snd" aria-pressed="true" title="Sound on or off (M)" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke="none" style="fill:var(--ink)"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button></div>
     <div class="stats">
       <button class="stat" id="scoreBtn" title="Open the score card"><small id="scoreLb">Score</small><b id="score">0</b></button>
       <div class="stat"><small>Moves</small><b id="moves">0</b></div>
       <div class="stat"><small>Time</small><b id="time">0:00</b></div>
     </div>
     <div class="ctl">
-      <button id="undo" title="Undo (Ctrl+Z)">Undo</button>
-      <button id="hint" title="Show a hint (H)">Hint</button>
-      <button id="finish" class="go" hidden>Finish</button>
-      <button id="new" title="New game (N)">New game</button>
-      <button id="optBtn" title="Rules and options">Options</button>
+      <button id="undo" title="Undo (Ctrl+Z)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Undo</span></button>
+      <button id="hint" title="Show a hint (H)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>Hint</span></button>
+      <button id="finish" class="go" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Finish</span></button>
+      <button id="new" title="New game (N)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="11" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/></svg><span>New game</span></button>
+      <button id="optBtn" title="Rules and options"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Options</span></button>
     </div>
   </header>
   <div class="main">
@@ -181,7 +195,7 @@ h1 button:focus-visible{outline:3px solid var(--brass)}
       <div id="note"><span id="noteTxt"></span><span class="row" id="noteBtns"></span></div>
       <div class="veil" id="win"><div class="box"><h2>You won</h2><div class="big" id="winScore"></div><p id="winTxt"></p><div class="row"><button class="go" id="again">Deal again</button><button id="replayW">Replay this deal</button></div></div></div>
       <div class="veil" id="opts"><div class="box" role="dialog" aria-labelledby="optH">
-        <h2 id="optH">Options</h2><p>Rule changes apply from your next deal.</p>
+        <h2 id="optH">Options</h2><p id="optP">Rule changes apply from your next deal.</p>
         <div id="ok">
           <div class="field"><span class="lb">Draw from the stock</span><div class="seg" role="group" aria-label="Draw"><button id="o-d1" aria-pressed="true">1 card</button><button id="o-d3" aria-pressed="false">3 cards</button></div></div>
           <div class="field"><label for="o-score">Scoring</label><select id="o-score"><option value="standard">Standard</option><option value="vegas">Vegas</option><option value="vegascum">Vegas, cumulative</option><option value="none">Off</option></select><small id="o-scoreTxt"></small></div>
@@ -211,6 +225,7 @@ h1 button:focus-visible{outline:3px solid var(--brass)}
       <div class="meta" id="cRules"></div>
     </aside>
   </div>
+  <footer id="foot" hidden></footer>
 </div>
 <script>
 /* Rules engine: one rule set per game, each a set of pure functions over plain JSON state.
@@ -436,7 +451,50 @@ function makeEngine(){
   SP.fallbackHint=s=>SP.allMoves(s)[0]||null;
   SP.score=s=>{const rows=[['Starting points','',500],['Moves',s.moves,-s.moves],['Suits completed',s.ev.suits,100*s.ev.suits]];return{total:rows.reduce((a,r)=>a+r[2],0),rows}};
 
-  const games={klondike:K,spider:SP,freecell:FCL};
+  /* ---------- Palace ---------- */
+  /* Two decks. Ten columns of four face-up cards; only the top card moves, one at a time.
+     Columns build up or down by one in the same colour, ignoring suit. Four ace foundations build up
+     and four king foundations build down, each in one colour. Empty columns refill from the stock
+     until it runs out; the stock deals a row of ten; no redeal. */
+  const PF=P('f',8),PT=P('t',10);
+  const PA={id:'palace',name:'Palace',cols:10,F:PF,T:PT,piles:['stock',...PF,...PT],
+    slots:[['stock',0,0],...PF.map((f,i)=>[f,2+i,0]),...PT.map((t,i)=>[t,i,1])]};
+  PA.deal=(cfg,seed)=>{const d=shuffled(104,seed),s=blank('palace',cfg,seed,PA.piles,104);PT.forEach(t=>{s[t]=d.splice(0,4);s[t].forEach(c=>s.up[c]=true)});s.stock=d;return s};
+  PA.canF=(s,ids,f)=>{if(ids.length!==1)return false;const c=ids[0],up=+f.slice(1)<4,x=top(s,f);return x===undefined?rk(c)===(up?1:13):red(s,x)===red(s,c)&&rk(c)===rk(x)+(up?1:-1)};
+  PA.legal=(s,ids,from,to)=>{
+    if(ids.length!==1)return false;
+    if(to[0]==='f')return PA.canF(s,ids,to);
+    if(to[0]!=='t'||!s[to].length)return false;
+    const x=top(s,to),c=ids[0];return red(s,x)===red(s,c)&&Math.abs(rk(x)-rk(c))===1;
+  };
+  PA.grab=(s,p,i)=>p[0]==='t'&&i===s[p].length-1?[s[p][i]]:null;
+  PA.refill=s=>{PT.forEach(t=>{if(!s[t].length&&s.stock.length){const c=s.stock.pop();s.up[c]=true;s[t].push(c)}})};
+  PA.move=(s,ids,from,to)=>{basicMove(s,ids,from,to);PA.refill(s)};
+  PA.canStock=s=>s.stock.length>0;
+  PA.stock=s=>{if(!s.stock.length)return false;PT.forEach(t=>{if(s.stock.length){const c=s.stock.pop();s.up[c]=true;s[t].push(c)}});s.moves++;return true};
+  PA.isWon=s=>homeCount(s,PF)===104;
+  PA.safeAuto=()=>null;
+  PA.finishable=s=>!s.stock.length&&PT.every(t=>s[t].length<=1);
+  PA.finishStep=s=>{for(const t of PT){const c=top(s,t);if(c===undefined)continue;for(const f of PF)if(PA.canF(s,[c],f))return{ids:[c],from:t,to:f}}return null};
+  /* 100 to a foundation, 60 uncovers a card that can go home, 40 empties a column that the stock will refill */
+  PA.moves=s=>{
+    const out=[];
+    for(const t of PT){
+      const a=s[t],c=a[a.length-1];if(c===undefined)continue;
+      const f=PF.find(f=>PA.canF(s,[c],f));if(f){out.push({ids:[c],from:t,to:f,pri:100});continue}
+      const below=a[a.length-2],frees=below!==undefined&&PF.some(f=>PA.canF(s,[below],f)),empties=a.length===1&&s.stock.length>0;
+      if(!frees&&!empties)continue;
+      for(const u of PT)if(u!==t&&PA.legal(s,[c],t,u)){out.push({ids:[c],from:t,to:u,pri:frees?60:40});break}
+    }
+    return out.sort((a,b)=>b.pri-a.pri);
+  };
+  PA.stuck=s=>{
+    if(PA.isWon(s)||s.stock.length||PA.moves(s).length)return false;
+    return !PT.some(t=>s[t].length&&PT.some(u=>u!==t&&PA.legal(s,[top(s,t)],t,u)));
+  };
+  PA.score=()=>({total:null,rows:[]});
+
+  const games={klondike:K,spider:SP,freecell:FCL,palace:PA};
   for(const g of Object.values(games)){
     g.where=(s,id)=>where(s,g.piles,id);
     g.home=s=>homeCount(s,g.F);
@@ -451,8 +509,8 @@ function makeEngine(){
 const E=makeEngine(),G=E.games,$=id=>document.getElementById(id);
 const board=$('board'),wrap=$('wrap'),RANK=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 const ls={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const DEF={klondike:{draw:1,scoring:'standard',passes:0,auto:false,winnable:false},spider:{suits:1},freecell:{auto:true}};
-const KEY={klondike:'klondike-v2',spider:'spider-v1',freecell:'freecell-v1'};
+const DEF={klondike:{draw:1,scoring:'standard',passes:0,auto:false,winnable:false},spider:{suits:1},freecell:{auto:true},palace:{}};
+const KEY={klondike:'klondike-v2',spider:'spider-v1',freecell:'freecell-v1',palace:'palace-v1'};
 const blankStats=()=>({played:0,won:0,streak:0,bestStreak:0,best:null,fast:null,bank:0});
 let game=ls.get('sol-game','klondike');if(!G[game])game='klondike';
 let V=G[game],S,undoStack=[],drag=null,L={},pos={},els=[],autoT=null,safeT=null,hintT=null,dealing=false;
@@ -542,7 +600,7 @@ function stockTap(){
   if(V.canStock(S)){
     const recyc=game==='klondike'&&!S.stock.length,b=S.ev.suits;
     act(()=>V.stock(S));
-    if(game==='spider'){Snd.row();if(S.ev.suits>b)Snd.suit()}else if(recyc)Snd.recycle();else{Snd.flick();if(S.cfg.draw===3){Snd.flick(.05);Snd.flick(.1)}}
+    if(game==='spider'||game==='palace'){Snd.row();if(S.ev.suits>b)Snd.suit()}else if(recyc)Snd.recycle();else{Snd.flick();if(S.cfg.draw===3){Snd.flick(.05);Snd.flick(.1)}}
     return;
   }
   if(S.stock.length||S.waste.length)Snd.bad();
@@ -578,10 +636,14 @@ function newGame(){
   fresh(V.deal(cfg,newSeed()));
 }
 function replay(){const seed=S.seed||newSeed(),cfg=S.cfg;stopAuto();hideNote();settle();fresh(V.deal(cfg,seed))}
+function applyMode(){
+  const big=game==='spider';document.body.classList.toggle('bigui',big);
+  const c=document.querySelector('.ctl');(big?$('foot'):$('hdr')).append(c);$('foot').hidden=!big;
+}
 function switchGame(g){
   if(g===game||dealing)return;
   stopAuto();hideNote();clearHint();save();
-  game=g;V=G[g];$('game').value=g;
+  game=g;V=G[g];$('game').value=g;applyMode();
   const v=upgrade(ls.get(KEY[g],null),g);
   if(v&&!v.won){fresh(v,true);Snd.flick()}else fresh(V.deal(pf(),newSeed()));
   if(V.stuck(S)&&!S.won)changed();
@@ -619,6 +681,7 @@ function clearHint(){clearTimeout(hintT);board.querySelectorAll('.hint').forEach
 function showHint(){
   if(S.won||autoT||dealing)return;clearHint();
   const h=V.hint(S);
+  if(!h&&!V.stuck(S)){note('No helpful move spotted. Moving cards between columns may still open something up.',[['OK',hideNote]]);return}
   if(!h){Snd.stuck();note('No moves left in this deal.',[['Undo',()=>$('undo').click()],['New game',()=>newGame(),1]]);return}
   Snd.hint();
   const list=h.draw?[S.stock.length?els[E.top(S,'stock')]:$('s-stock')]:[...h.ids.map(id=>els[id]),S[h.to].length?els[E.top(S,h.to)]:$('s-'+h.to)];
@@ -643,7 +706,7 @@ function layout(){
   let cw=Math.min((W-g*(n-1)-edge*2)/n,z.max);cw=Math.max(Math.min(cw,(H-g*3)/(1.42*z.rows)),22);
   const ch=cw*1.42;
   L={W,H,g,cw,ch,ox:(W-(cw*n+g*(n-1)))/2,y0:g,ty:g+ch+g*1.6};
-  board.style.setProperty('--cw',cw+'px');board.style.setProperty('--ch',ch+'px');board.style.setProperty('--fs',Math.max(12,cw*z.fs)+'px');
+  board.style.setProperty('--cw',cw+'px');board.style.setProperty('--ch',ch+'px');board.style.setProperty('--fs',Math.max(game==='spider'?14:12,cw*z.fs*(game==='spider'?1.12:1))+'px');
 }
 const SLOT={};
 function slotPos(p){const [c,r]=SLOT[p];return[L.ox+c*(L.cw+L.g),r?L.ty:L.y0]}
@@ -660,7 +723,7 @@ function faceHTML(id){
 }
 function build(){
   for(const k in SLOT)delete SLOT[k];V.slots.forEach(([p,c,r])=>SLOT[p]=[c,r]);
-  const icon=p=>p==='stock'?'<svg><use href="#cyc"/></svg>':p[0]==='f'?(game==='spider'?'<b>K</b>':'<b>A</b>'):'';
+  const icon=p=>p==='stock'?'<svg><use href="#cyc"/></svg>':p[0]==='f'?(game==='spider'||(game==='palace'&&+p[1]>=4)?'<b>K</b>':'<b>A</b>'):'';
   board.innerHTML=V.slots.map(([p])=>`<div class="slot${p[0]==='t'?' tab':p[0]==='c'?' cell':''}" id="s-${p}">${icon(p)}</div>`).join('')
     +S.up.map((_,id)=>`<div class="card${E.red(S,id)?' red':''}" data-id="${id}" style="--n:${id%52}">${faceHTML(id)}</div>`).join('');
   els=[...board.querySelectorAll('.card')];
@@ -676,7 +739,7 @@ function render(){
   for(const p of V.piles){
     const a=S[p],[x0,y0]=slotPos(p),off=p[0]==='t'?tabOffsets(p):null,fan=p==='waste'&&S.cfg.draw===3?Math.max(0,a.length-3):a.length;let y=y0;
     a.forEach((id,i)=>{
-      const x=x0+(p==='waste'&&i>=fan?(i-fan)*L.cw*.24:0)+(p==='stock'&&game==='spider'?Math.floor(i/10)*L.cw*.08:0);pos[id]=[x,y];
+      const x=x0+(p==='waste'&&i>=fan?(i-fan)*L.cw*.24:0)+(p==='stock'&&(game==='spider'||game==='palace')?Math.floor(i/10)*L.cw*.08:0);pos[id]=[x,y];
       const el=els[id];el.classList.toggle('up',S.up[id]);el.classList.remove('drag');
       el.style.transform=`translate(${x}px,${y}px)`;el.style.zIndex=z++;
       if(off)y+=S.up[id]?off[1]:off[0];
@@ -691,14 +754,15 @@ function render(){
 }
 function renderScore(){
   const sc=V.score(S),now=scoreNow(),t=st();
-  const home=game==='spider'?`${S.ev.suits} of 8 suits`:`${V.home(S)} of 52`;
-  if(sc.total===null){$('scoreLb').textContent='Home';$('score').textContent=game==='spider'?S.ev.suits+'/8':V.home(S)+'/52'}
+  const home=game==='spider'?`${S.ev.suits} of 8 suits`:`${V.home(S)} of ${S.up.length}`;
+  if(sc.total===null){$('scoreLb').textContent='Home';$('score').textContent=game==='spider'?S.ev.suits+'/8':V.home(S)+'/'+S.up.length}
   else{$('scoreLb').textContent='Score';$('score').textContent=num(now)}
   $('time').textContent=fmt(S.time);
   $('cScore').textContent=sc.total===null?home:num(now);
   let meta=`${V.name}, deal #${S.seed||'–'}. `;
   if(game==='klondike'){const lim=G.klondike.passLimit(S.cfg);meta+=`Draw ${S.cfg.draw}, ${SCN[S.cfg.scoring]}, ${lim?`pass ${Math.min(S.pass,lim)} of ${lim}`:'unlimited passes'}.`}
   else if(game==='spider')meta+=`${S.cfg.suits} suit${S.cfg.suits>1?'s':''}, ${S.stock.length/10} deal${S.stock.length===10?'':'s'} left in the stock.`;
+  else if(game==='palace')meta+=`${S.stock.length} card${S.stock.length===1?'':'s'} left in the stock. No redeal.`;
   else meta+=`${V.C.filter(c=>!S[c].length).length} free cells open.`;
   $('cMeta').textContent=meta;
   let rows=sc.rows.map(r=>`<tr><td>${r[0]}${r[1]!==''?` <span class="c">× ${r[1]}</span>`:''}</td><td>${num(r[2])}</td></tr>`).join('');
@@ -710,10 +774,10 @@ function renderScore(){
   $('recH').textContent=`Your ${V.name} record`;
   const rate=t.played?Math.round(t.won/t.played*100)+'%':'–';
   const cells=[['Played',t.played],['Won',t.won],['Win rate',rate],['Streak',t.streak],['Best streak',t.bestStreak],['Fastest',t.fast===null?'–':fmt(t.fast)]];
-  if(game!=='freecell')cells.push(['Best score',t.best===null?'–':num(t.best)]);
+  if(game==='klondike'||game==='spider')cells.push(['Best score',t.best===null?'–':num(t.best)]);
   if(game==='klondike')cells.push(['Vegas bank',num(t.bank)]);
   $('cStats').innerHTML=cells.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('');
-  $('cRules').textContent=game==='spider'?'Spider: start with 500, lose 1 per move and gain 100 for each suit you complete from king down to ace.':game==='freecell'?'FreeCell has no standard score, so the card tracks cards home, moves and time. You can move as many cards at once as your free cells and empty columns allow.':E.vegas(S.cfg)?'Vegas: you buy in for 52 and win back 5 for every card you get home. Draw 1 allows one pass, draw 3 allows three.':S.cfg.scoring==='standard'?'Standard: points for progress, less for turning the stock and for time. Winning after 30 seconds or more earns a speed bonus.':'Turn scoring on in Options.';
+  $('cRules').textContent=game==='palace'?'Palace has no standard score, so the card tracks cards home, moves and time. Ace piles build up and king piles build down, each in one colour. Columns build up or down in colour, one card at a time.':game==='spider'?'Spider: start with 500, lose 1 per move and gain 100 for each suit you complete from king down to ace.':game==='freecell'?'FreeCell has no standard score, so the card tracks cards home, moves and time. You can move as many cards at once as your free cells and empty columns allow.':E.vegas(S.cfg)?'Vegas: you buy in for 52 and win back 5 for every card you get home. Draw 1 allows one pass, draw 3 allows three.':S.cfg.scoring==='standard'?'Standard: points for progress, less for turning the stock and for time. Winning after 30 seconds or more earns a speed bonus.':'Turn scoring on in Options.';
 }
 function tick(){if(S&&S.started&&!S.won&&!document.hidden&&!dealing&&!$('launch').classList.contains('on')){S.time++;renderScore();if(S.time%5===0)save()}}
 setInterval(tick,1000);
@@ -773,8 +837,8 @@ $('closeCard').onclick=()=>$('card').classList.remove('open');
 /* options */
 function syncOpts(){
   const p=pf();
-  $('ok').hidden=game!=='klondike';$('os').hidden=game!=='spider';$('autoRow').hidden=game==='spider';
-  $('optH').textContent=`${V.name} options`;
+  $('ok').hidden=game!=='klondike';$('os').hidden=game!=='spider';$('autoRow').hidden=game==='spider'||game==='palace';
+  $('optH').textContent=`${V.name} options`;$('optP').textContent=game==='palace'?'Palace has no rule options. Card size and sound apply to every game.':'Rule changes apply from your next deal.';
   if(game==='klondike'){
     $('o-d1').setAttribute('aria-pressed',p.draw===1);$('o-d3').setAttribute('aria-pressed',p.draw===3);
     $('o-score').value=p.scoring;$('o-win').checked=p.winnable;
@@ -826,10 +890,15 @@ const ART={
     o+=a.card(8,8,{r:7,su:0});o+=a.card(84,8,{r:4,su:2});
     [[13,3],[12,1],[11,2]].forEach(([r,su],i)=>o+=a.card(27,64+i*15,{r,su}));
     [[10,0],[9,3]].forEach(([r,su],i)=>o+=a.card(65,64+i*15,{r,su}));
-    [[6,1],[5,3],[4,0]].forEach(([r,su],i)=>o+=a.card(103,64+i*15,{r,su}));return o}
+    [[6,1],[5,3],[4,0]].forEach(([r,su],i)=>o+=a.card(103,64+i*15,{r,su}));return o},
+  palace(){let o='',a=this;
+    o+='<g fill="#e5b54a"><rect x="30" y="44" width="100" height="36" rx="2"/><rect x="22" y="30" width="18" height="50"/><rect x="120" y="30" width="18" height="50"/><path d="M22 30l9-14 9 14zM120 30l9-14 9 14z"/><path d="M62 44a18 18 0 0 1 36 0z"/><rect x="78" y="18" width="4" height="10"/></g>';
+    o+='<g fill="#0b4a33"><rect x="74" y="58" width="12" height="22" rx="6"/><rect x="46" y="54" width="8" height="10" rx="4"/><rect x="106" y="54" width="8" height="10" rx="4"/><rect x="27" y="40" width="8" height="10" rx="4"/><rect x="125" y="40" width="8" height="10" rx="4"/></g>';
+    o+=a.card(14,74,{r:1,su:0,rot:-10});o+=a.card(42,82,{r:2,su:1,rot:-4});o+=a.card(84,82,{r:12,su:2,rot:4});o+=a.card(112,74,{r:13,su:3,rot:10});return o}
 };
 const BLURB={klondike:['The one everyone knows. Build each suit from ace to king, turning up cards from the stock as you go.','Draw 1 or 3','Vegas scoring'],
   spider:['Two decks, ten columns. Build king-to-ace runs in one suit and they clear away.','1, 2 or 4 suits','Longer game'],
+  palace:['Two decks, ten columns. Build aces up and kings down in colour, freeing one top card at a time.','Two decks','No redeal'],
   freecell:['Every card face up from the start. Four free cells give you room to plan. Nearly every deal can be won.','All skill','Quick to finish']};
 function showLaunch(){
   $('tiles').innerHTML=Object.values(G).map(g=>{
@@ -851,7 +920,7 @@ function start(data){
   if(!s)s=upgrade(ls.get(KEY[game],null),game);
   if(!s&&game==='klondike')s=upgrade(ls.get('klondike-v1',null),'klondike');
   if(s&&s.won&&!data?.game)s=null;
-  $('game').value=game;
+  $('game').value=game;applyMode();
   S=s||V.deal({...pf(),winnable:false},newSeed());
   build();render();ro.observe(wrap);
   if(V.stuck(S)&&!S.won)changed();
