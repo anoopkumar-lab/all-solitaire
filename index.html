@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Solitaire</title>
-<meta name="claude:search" content="Solitaire: a card game collection on a green felt table: Classic (Klondike), Spider, FreeCell and Palace. Spider has large labelled buttons along the bottom. Drag or tap cards, undo, ask for hints and keep score on a score card with win statistics for each game. Opens on a game picker with a drawn icon for each game. Card sounds, chimes and a win fanfare with a mute button. Options for draw one or three, Vegas scoring, one, two or four suit Spider, auto-moves and winnable-only deals. Classic patience for phone and desktop.">
+<meta name="claude:search" content="Solitaire: a card game collection on a green felt table: Classic (Klondike), Spider, FreeCell and Palace. Every game has large labelled buttons along the bottom. Drag or tap cards, undo, ask for hints and keep score on a score card with win statistics for each game. Opens on a game picker with a drawn icon for each game. Card sounds, chimes and a win fanfare with a mute button. Options for draw one or three, Vegas scoring, one, two or four suit Spider, auto-moves and winnable-only deals. Classic patience for phone and desktop.">
 <meta name="theme-color" content="#0a4430">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -147,7 +147,7 @@ h1 button:focus-visible{outline:3px solid var(--brass)}
 @media(max-width:760px){.tiles{grid-template-columns:minmax(0,1fr)}.tile{display:grid;grid-template-columns:132px minmax(0,1fr);padding:0}.tile .art{aspect-ratio:auto;grid-row:1/5;padding:8px}.tile h3{font-size:24px;margin:14px 14px 4px}.tile p{margin:0 14px;font-size:14px}.tile .tag{margin:8px 14px 14px}}
 button[hidden]{display:none!important}
 .ic{display:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-/* large controls along the bottom (Spider): big targets and labels, easy to read and reach */
+/* large controls along the bottom (every game): big targets and labels, easy to read and reach */
 #foot{padding:10px max(12px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-bottom));background:rgba(0,0,0,.3);border-top:1px solid rgba(255,255,255,.16)}
 body.bigui #foot .ctl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;max-width:900px;margin:0 auto;width:100%}
 body.bigui #foot button{min-height:76px;font-size:19px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 4px;border-radius:14px;white-space:nowrap}
@@ -157,6 +157,7 @@ body.bigui .stat b{font-size:22px}
 body.bigui #game{font-size:26px}
 body.bigui #note span{font-size:19px}
 body.bigui #note button{min-height:56px;font-size:18px}
+@media(max-width:420px){body.bigui #foot .ctl:has(#finish:not([hidden])) button{font-size:14px}}
 @media(max-width:600px){body.bigui #foot button{min-height:68px;font-size:16px}body.bigui #foot .ic{width:28px;height:28px}body.bigui #foot .ctl{gap:6px}body.bigui .stat b{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}#board.won .card,.shake{animation:none}}
 </style>
@@ -637,7 +638,7 @@ function newGame(){
 }
 function replay(){const seed=S.seed||newSeed(),cfg=S.cfg;stopAuto();hideNote();settle();fresh(V.deal(cfg,seed))}
 function applyMode(){
-  const big=game==='spider';document.body.classList.toggle('bigui',big);
+  const big=true;document.body.classList.toggle('bigui',big);
   const c=document.querySelector('.ctl');(big?$('foot'):$('hdr')).append(c);$('foot').hidden=!big;
 }
 function switchGame(g){
@@ -706,7 +707,7 @@ function layout(){
   let cw=Math.min((W-g*(n-1)-edge*2)/n,z.max);cw=Math.max(Math.min(cw,(H-g*3)/(1.42*z.rows)),22);
   const ch=cw*1.42;
   L={W,H,g,cw,ch,ox:(W-(cw*n+g*(n-1)))/2,y0:g,ty:g+ch+g*1.6};
-  board.style.setProperty('--cw',cw+'px');board.style.setProperty('--ch',ch+'px');board.style.setProperty('--fs',Math.max(game==='spider'?14:12,cw*z.fs*(game==='spider'?1.12:1))+'px');
+  board.style.setProperty('--cw',cw+'px');board.style.setProperty('--ch',ch+'px');board.style.setProperty('--fs',Math.max(14,cw*z.fs*1.12)+'px');
 }
 const SLOT={};
 function slotPos(p){const [c,r]=SLOT[p];return[L.ox+c*(L.cw+L.g),r?L.ty:L.y0]}
