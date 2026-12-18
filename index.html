@@ -142,10 +142,10 @@ svg{fill:currentColor}
 .tile .tag{margin:12px 18px 0;display:flex;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:600}
 .tile .tag span{background:#efe9da;border-radius:99px;padding:4px 10px}
 .tile .tag .live{background:var(--brass);color:#2a1d00}
-.homeb{display:flex;align-items:center;gap:8px;min-height:52px;padding:0 14px 0 10px;font-size:17px;border-radius:12px}
-.homeb .hi{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:600px){.homeb{min-height:48px;padding:0 10px;font-size:15px;gap:6px}.homeb .hi{width:24px;height:24px}}
-@media(max-width:380px){.homeb span{display:none}}
+/* Home sits top right, matching the bottom bar's buttons in size and shape */
+.homeb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:76px;min-width:110px;padding:6px 14px;font-size:19px;border-radius:14px}
+.homeb .hi{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:600px){.homeb{min-height:68px;min-width:84px;font-size:16px;order:2;margin-left:auto}.homeb .hi{width:28px;height:28px}header .stats{order:3;width:100%}}
 @media(max-width:760px){.tiles{grid-template-columns:minmax(0,1fr)}.tile{display:grid;grid-template-columns:132px minmax(0,1fr);padding:0}.tile .art{aspect-ratio:auto;grid-row:1/5;padding:8px}.tile h3{font-size:24px;margin:14px 14px 4px}.tile p{margin:0 14px;font-size:14px}.tile .tag{margin:8px 14px 14px}}
 button[hidden]{display:none!important}
 .ic{display:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -178,12 +178,13 @@ body.bigui #note button{min-height:56px;font-size:18px}
 </div></div>
 <div class="app">
   <header id="hdr">
-    <div class="ttl"><button class="homeb" id="home" title="Home: all games"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></button><h1>Solitaire</h1><select id="game" aria-label="Game"><option value="klondike">Classic</option><option value="spider">Spider</option><option value="freecell">FreeCell</option><option value="palace">Palace</option></select><button class="snd" id="snd" aria-pressed="true" title="Sound on or off (M)" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke="none" style="fill:var(--ink)"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button></div>
+    <div class="ttl"><h1>Solitaire</h1><select id="game" aria-label="Game"><option value="klondike">Classic</option><option value="spider">Spider</option><option value="freecell">FreeCell</option><option value="palace">Palace</option></select><button class="snd" id="snd" aria-pressed="true" title="Sound on or off (M)" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke="none" style="fill:var(--ink)"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button></div>
     <div class="stats">
       <button class="stat" id="scoreBtn" title="Open the score card"><small id="scoreLb">Score</small><b id="score">0</b></button>
       <div class="stat"><small>Moves</small><b id="moves">0</b></div>
       <div class="stat"><small>Time</small><b id="time">0:00</b></div>
     </div>
+    <button class="homeb" id="home" title="Home: all games"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></button>
     <div class="ctl">
       <button id="undo" title="Undo (Ctrl+Z)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Undo</span></button>
       <button id="hint" title="Show a hint (H)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>Hint</span></button>
